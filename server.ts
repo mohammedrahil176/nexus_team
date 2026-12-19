@@ -1,6 +1,5 @@
 import express from 'express';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import { requireAuth, AuthRequest } from './src/middleware/auth.ts';
 import { getTeamMembers, getTeamMember, upsertTeamMember, deleteTeamMember } from './src/db/teamMembers.ts';
 import { getSiteSetting, setSiteSetting } from './src/db/settings.ts';
@@ -295,6 +294,7 @@ Nexus Team
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

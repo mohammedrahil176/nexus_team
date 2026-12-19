@@ -1,16 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTeam } from '../store';
-import { Link } from 'react-router-dom';
-import { Users, Search, Link as LinkIcon, Instagram, Github, Mail, ArrowUpRight, X } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Users, Search, Link as LinkIcon, Instagram, Github, Mail, ArrowUpRight, ArrowRight, X } from 'lucide-react';
 import TeamLogo from '../components/TeamLogo';
 
 export default function About() {
   const { members, loading } = useTeam();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialSkill = searchParams.get('skill') || 'All';
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSkill, setSelectedSkill] = useState<string>('All');
+  const [selectedSkill, setSelectedSkill] = useState<string>(initialSkill);
 
-  const allSkills = Array.from(new Set(members.flatMap(m => m.skills || []))).sort();
+  useEffect(() => {
+    const paramSkill = searchParams.get('skill') || 'All';
+    setSelectedSkill(paramSkill);
+  }, [searchParams]);
+
+  const allSkills = Array.from(new Set<string>(members.flatMap(m => m.skills || []))).sort();
   const filters = ['All', ...allSkills];
+
+  const handleSelectSkill = (skill: string) => {
+    setSelectedSkill(skill);
+    if (skill === 'All') {
+      searchParams.delete('skill');
+    } else {
+      searchParams.set('skill', skill);
+    }
+    setSearchParams(searchParams, { replace: true });
+  };
 
   const filteredMembers = members.filter(member => {
     const q = searchQuery.trim().toLowerCase();
@@ -28,7 +45,7 @@ export default function About() {
 
   const clearFilters = () => {
     setSearchQuery('');
-    setSelectedSkill('All');
+    handleSelectSkill('All');
   };
 
   return (
@@ -46,7 +63,7 @@ export default function About() {
       </div>
 
       {/* About techrxa Showcase */}
-      <section className="mb-14 bg-white dark:bg-dark-surface p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-dark-border transition-colors">
+      <section className="mb-14 bg-white dark:bg-dark-surface p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-dark-border transition-colors dev-panel">
         <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-10">
           <div className="flex flex-col items-center shrink-0">
             <div className="px-6 py-5 rounded-2xl bg-[#090b10] border border-slate-800 flex flex-col items-center">
@@ -135,7 +152,7 @@ export default function About() {
               <button
                 key={filter}
                 type="button"
-                onClick={() => setSelectedSkill(filter)}
+                onClick={() => handleSelectSkill(filter)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   selectedSkill === filter
                     ? 'bg-emerald-700 text-white dark:bg-gold dark:text-black'
@@ -175,7 +192,7 @@ export default function About() {
           {filteredMembers.map(member => (
             <article
               key={member.id}
-              className="group bg-white dark:bg-dark-surface rounded-2xl border border-slate-200 dark:border-dark-border overflow-hidden flex flex-col hover:border-emerald-600/50 dark:hover:border-gold/50 transition-colors"
+              className="group bg-white dark:bg-dark-surface rounded-2xl border border-slate-200 dark:border-dark-border overflow-hidden flex flex-col hover:border-emerald-600/50 dark:hover:border-gold/50 transition-colors dev-panel"
             >
               <Link to={`/team/${member.id}`} className="block h-64 sm:h-72 w-full bg-slate-100 dark:bg-dark-surface-2 relative overflow-hidden">
                 {member.photoUrl ? (
@@ -284,6 +301,25 @@ export default function About() {
           )}
         </div>
       )}
+
+      {/* Join CTA Banner */}
+      <section className="mt-16 rounded-3xl bg-slate-900 dark:bg-dark-surface border border-slate-800 dark:border-dark-border p-8 sm:p-10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 dev-panel hero-spotlight">
+        <div>
+          <h2 className="text-2xl font-display font-bold mb-1.5">
+            Want your profile in the directory?
+          </h2>
+          <p className="text-sm text-slate-300 dark:text-gray-400">
+            Share your stack and background to request your techrxa builder ID.
+          </p>
+        </div>
+        <Link
+          to="/create-id"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#63ff85] hover:bg-[#4ade80] text-black font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>Request Builder ID</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </section>
     </div>
   );
 }

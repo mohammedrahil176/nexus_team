@@ -95,7 +95,7 @@ export default function Profile() {
       </Link>
 
       {/* Main Profile Card */}
-      <div className="bg-white dark:bg-dark-surface rounded-3xl border border-slate-200 dark:border-dark-border overflow-hidden mb-10 transition-colors">
+      <div className="bg-white dark:bg-dark-surface rounded-3xl border border-slate-200 dark:border-dark-border overflow-hidden mb-10 transition-colors dev-panel">
         <div className="w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9] relative bg-slate-100 dark:bg-dark-bg">
           {member.photoUrl ? (
             <img

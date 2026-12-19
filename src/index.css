@@ -1,16 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-gold: #63ff85;
   --color-gold-hover: #4ade80;
-  --color-dark-bg: #090b10;
-  --color-dark-surface: #11141d;
-  --color-dark-surface-2: #181c26;
-  --color-dark-border: #252b3b;
+  --color-rxa-blue: #2584ff;
+  --color-dark-bg: #07090e;
+  --color-dark-surface: #0e1118;
+  --color-dark-surface-2: #151923;
+  --color-dark-border: #232838;
   --color-text-main: #f5f5f5;
-  --color-texture: rgba(99, 255, 133, 0.035);
+  --color-texture: rgba(148, 163, 184, 0.05);
   --font-display: "Outfit", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-serif: "JetBrains Mono", ui-monospace, monospace;
@@ -51,12 +52,46 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-/* Grid background pattern */
+/* Precision architectural grid canvas */
 .bg-grid-pattern {
   background-size: 48px 48px;
   background-image:
     linear-gradient(to right, var(--app-grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--app-grid-line) 1px, transparent 1px);
+}
+
+/* Subtle hero spotlight (emerald + RXA steel blue) */
+.hero-spotlight {
+  background-image:
+    radial-gradient(600px circle at 15% 15%, rgba(4, 120, 87, 0.08), transparent 60%),
+    radial-gradient(500px circle at 85% 20%, rgba(37, 132, 255, 0.08), transparent 60%);
+}
+
+.dark .hero-spotlight {
+  background-image:
+    radial-gradient(640px circle at 18% 12%, rgba(99, 255, 133, 0.09), transparent 60%),
+    radial-gradient(560px circle at 82% 24%, rgba(37, 132, 255, 0.12), transparent 62%);
+}
+
+/* Subtle top specular line on dark elevated cards */
+.dark .dev-panel {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Interactive skill/card settle animation */
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-rise {
+  animation: soft-rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Subtle scrollbar hiding for horizontal filter bars */
@@ -80,5 +115,10 @@ h1, h2, h3 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .animate-soft-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

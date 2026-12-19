@@ -29,6 +29,8 @@ export default function Admin() {
   const { user, signIn, logOut, loading: authLoading, getGoogleAccessToken } = useAuth();
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<TeamMember | null>(null);
+  const [skillsText, setSkillsText] = useState('');
+  const [achievementsText, setAchievementsText] = useState('');
   const [showQR, setShowQR] = useState<string | null>(null);
   
   const [isExporting, setIsExporting] = useState(false);
@@ -85,16 +87,22 @@ export default function Admin() {
   const handleEdit = (member: TeamMember) => {
     setEditingId(member.id);
     setFormData({ ...member });
+    setSkillsText((member.skills || []).join(', '));
+    setAchievementsText((member.achievements || []).join(', '));
   };
 
   const handleAddNew = () => {
     setEditingId('new');
     setFormData({ ...emptyMember, id: Math.random().toString(36).substring(2, 9) });
+    setSkillsText('');
+    setAchievementsText('');
   };
 
   const handleCancel = () => {
     setEditingId(null);
     setFormData(null);
+    setSkillsText('');
+    setAchievementsText('');
   };
 
   const handlePopulateFromRequest = (req: any) => {
@@ -111,6 +119,8 @@ export default function Admin() {
       bio: req.description || '',
       skills: parsedSkills,
     });
+    setSkillsText(parsedSkills.join(', '));
+    setAchievementsText('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -194,11 +204,8 @@ export default function Admin() {
     }
   };
 
-  const handleArrayChange = (field: 'achievements' | 'skills', value: string) => {
-    if (!formData) return;
-    const array = value.split(',').map(item => item.trim()).filter(Boolean);
-    setFormData({ ...formData, [field]: array });
-  };
+  const parseCommaList = (value: string) =>
+    value.split(',').map(item => item.trim()).filter(Boolean);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>, field: 'photoUrl' | 'coverUrl') => {
     const file = e.target.files?.[0];
@@ -237,20 +244,26 @@ export default function Admin() {
 
   const handleSave = async () => {
     if (!formData) return;
+
+    const payload: TeamMember = {
+      ...formData,
+      skills: parseCommaList(skillsText),
+      achievements: parseCommaList(achievementsText),
+    };
     
     try {
       let updatedMembers = [...members];
 
       if (editingId === 'new') {
-        await addMember(formData);
-        if (updatedMembers.some(m => m.id === formData.id)) {
-          updatedMembers = updatedMembers.map(m => m.id === formData.id ? formData : m);
+        await addMember(payload);
+        if (updatedMembers.some(m => m.id === payload.id)) {
+          updatedMembers = updatedMembers.map(m => m.id === payload.id ? payload : m);
         } else {
-          updatedMembers.push(formData);
+          updatedMembers.push(payload);
         }
       } else {
-        await updateMember(formData.id, formData);
-        updatedMembers = updatedMembers.map(m => m.id === formData.id ? formData : m);
+        await updateMember(payload.id, payload);
+        updatedMembers = updatedMembers.map(m => m.id === payload.id ? payload : m);
       }
       
       // Auto sync to sheets in background
@@ -258,6 +271,8 @@ export default function Admin() {
 
       setEditingId(null);
       setFormData(null);
+      setSkillsText('');
+      setAchievementsText('');
     } catch (err) {
       console.error("Save failed", err);
       alert("Failed to save member.");
@@ -516,9 +531,9 @@ export default function Admin() {
                       <label className="block text-sm font-medium text-gray-300">Achievements (comma separated)</label>
                       <input 
                         type="text" 
-                        value={formData.achievements.join(', ')} 
-                        onChange={e => handleArrayChange('achievements', e.target.value)}
-                        className="w-full px-4 py-2 border border-dark-border rounded-lg focus:ring-2 focus:ring-gold focus:border-gold"
+                        value={achievementsText} 
+                        onChange={e => setAchievementsText(e.target.value)}
+                        className="w-full px-4 py-2 bg-dark-bg text-white border border-dark-border rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none"
                         placeholder="Award 1, Award 2"
                       />
                     </div>
@@ -526,9 +541,9 @@ export default function Admin() {
                       <label className="block text-sm font-medium text-gray-300">Skills (comma separated)</label>
                       <input 
                         type="text" 
-                        value={formData.skills.join(', ')} 
-                        onChange={e => handleArrayChange('skills', e.target.value)}
-                        className="w-full px-4 py-2 border border-dark-border rounded-lg focus:ring-2 focus:ring-gold focus:border-gold"
+                        value={skillsText} 
+                        onChange={e => setSkillsText(e.target.value)}
+                        className="w-full px-4 py-2 bg-dark-bg text-white border border-dark-border rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none"
                         placeholder="React, Design, C++"
                       />
                     </div>

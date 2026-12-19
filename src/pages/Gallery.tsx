@@ -180,7 +180,7 @@ export default function Gallery() {
           );
 
           const className =
-            'group flex flex-col bg-white dark:bg-dark-surface rounded-2xl border border-slate-200 dark:border-dark-border overflow-hidden hover:border-emerald-600/50 dark:hover:border-gold/50 transition-colors';
+            'group flex flex-col bg-white dark:bg-dark-surface rounded-2xl border border-slate-200 dark:border-dark-border overflow-hidden hover:border-emerald-600/60 dark:hover:border-gold/60 transition-colors dev-panel';
 
           return item.external ? (
             <a
