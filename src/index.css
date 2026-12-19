@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-gold: #63ff85;
+  --color-gold-hover: #4ade80;
+  --color-dark-bg: #090b10;
+  --color-dark-surface: #11141d;
+  --color-dark-surface-2: #181c26;
+  --color-dark-border: #252b3b;
+  --color-text-main: #f5f5f5;
+  --color-texture: rgba(99, 255, 133, 0.035);
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --app-grid-line: rgba(15, 23, 42, 0.045);
+  --app-accent: #047857;
+  --app-accent-hover: #065f46;
+  --app-accent-soft: rgba(4, 120, 87, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --app-grid-line: var(--color-texture);
+  --app-accent: var(--color-gold);
+  --app-accent-hover: var(--color-gold-hover);
+  --app-accent-soft: rgba(99, 255, 133, 0.1);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f6f7f9;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-color: var(--color-dark-bg);
+  color: var(--color-text-main);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Grid background pattern */
+.bg-grid-pattern {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, var(--app-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--app-grid-line) 1px, transparent 1px);
+}
+
+/* Subtle scrollbar hiding for horizontal filter bars */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

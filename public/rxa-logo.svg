@@ -1,0 +1,127 @@
+<svg viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Silver Chrome Gradient with Metallic Highlights -->
+    <linearGradient id="rxa-chrome" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="18%" stop-color="#F1F5F9" />
+      <stop offset="50%" stop-color="#CBD5E1" />
+      <stop offset="82%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+
+    <!-- Bevel Lighting Gradient -->
+    <linearGradient id="rxa-chrome-specular" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="35%" stop-color="#E2E8F0" stop-opacity="0.75" />
+      <stop offset="70%" stop-color="#94A3B8" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#475569" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Electric Blue Laser Slash Gradient -->
+    <linearGradient id="rxa-electric-blue" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#004AD7" />
+      <stop offset="25%" stop-color="#0062FF" />
+      <stop offset="65%" stop-color="#0088FF" />
+      <stop offset="100%" stop-color="#00B2FF" />
+    </linearGradient>
+
+    <!-- Blue Neon Glow -->
+    <filter id="rxa-blue-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#0077FF" flood-opacity="0.75" />
+      <feDropShadow dx="0" dy="0" stdDeviation="1" flood-color="#38BDF8" flood-opacity="0.9" />
+    </filter>
+
+    <!-- 3D Depth Shadow -->
+    <filter id="rxa-depth" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.85" />
+    </filter>
+
+    <filter id="rxa-slash-depth" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-2" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.9" />
+    </filter>
+  </defs>
+
+  <!-- Pitch Black Canvas -->
+  <rect width="760" height="300" fill="#000000" rx="16" />
+
+  <g id="rxa-brand-mark" filter="url(#rxa-depth)" transform="translate(45, 0)">
+    <!-- LETTER R -->
+    <g id="letter-R">
+      <path
+        d="
+          M 75 66
+          L 208 66
+          C 255 66 282 86 282 106
+          C 282 126 254 146 208 146
+          L 272 234
+          L 216 234
+          L 158 168
+          L 102 234
+          L 46 234
+          L 104 146
+          L 194 146
+          C 218 146 234 136 234 124
+          C 234 112 218 102 194 102
+          L 38 102
+          L 75 66
+          Z
+        "
+        fill="url(#rxa-chrome)"
+      />
+
+      <!-- Top Edge Specular Lighting -->
+      <path
+        d="M 75 66 L 208 66 L 204 70 L 78 70 Z"
+        fill="#FFFFFF"
+        opacity="0.95"
+      />
+    </g>
+
+    <!-- LETTER X -->
+    <g id="letter-X">
+      <!-- 1. Silver Diagonal Bar (Top-Left to Bottom-Right) -->
+      <polygon
+        points="290,66 338,66 476,234 428,234"
+        fill="url(#rxa-chrome)"
+      />
+
+      <!-- Top Edge Specular Line on Silver Bar -->
+      <line x1="290" y1="66" x2="338" y2="66" stroke="#FFFFFF" stroke-width="1.5" />
+
+      <!-- 2. Electric Blue Laser Bar (Bottom-Left to Top-Right) - Overlapping -->
+      <polygon
+        points="428,66 476,66 338,234 290,234"
+        fill="url(#rxa-electric-blue)"
+        filter="url(#rxa-blue-glow)"
+      />
+
+      <!-- High-Contrast Crisp Cap Highlights on Blue Slash -->
+      <line x1="428" y1="66" x2="476" y2="66" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square" />
+      <line x1="290" y1="234" x2="338" y2="234" stroke="#0035A8" stroke-width="2" stroke-linecap="square" />
+    </g>
+
+    <!-- LETTER A -->
+    <g id="letter-A">
+      <path
+        d="
+          M 450 234
+          L 530 66
+          L 565 66
+          L 645 234
+          L 598 234
+          L 547 126
+          L 498 234
+          Z
+        "
+        fill="url(#rxa-chrome)"
+      />
+
+      <!-- Apex Flat Top Highlight -->
+      <polygon
+        points="530,66 565,66 562,70 533,70"
+        fill="#FFFFFF"
+        opacity="0.95"
+      />
+    </g>
+  </g>
+</svg>

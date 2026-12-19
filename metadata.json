@@ -1,0 +1,6 @@
+{
+  "name": "techrxa Collective",
+  "description": "techrxa engineering collective - member directory, ID management, project showcase, and admin portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <title>techrxa Collective</title>
+    <meta name="description" content="techrxa engineering collective - member directory, digital ID cards, project showcase, and community portal." />
+    <meta property="og:title" content="techrxa Collective" />
+    <meta property="og:description" content="techrxa engineering collective - member directory, digital ID cards, project showcase, and community portal." />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('techrxa-theme-mode');
+          if (mode === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
